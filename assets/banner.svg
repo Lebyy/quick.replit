@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Quick.Replit</title>
+  <desc id="desc">Quick.Replit: a quick and easy wrapper for the Replit Database.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1220"/><stop offset="55%" stop-color="#172554"/><stop offset="100%" stop-color="#312e81"/></linearGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#c084fc"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>
+  </defs>
+  <rect width="1200" height="320" rx="28" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="27" fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="2"/>
+  <g opacity="0.45" filter="url(#blur)"><circle cx="900" cy="40" r="85" fill="#60a5fa"/><circle cx="1070" cy="280" r="100" fill="#c084fc"/></g>
+  <g transform="translate(64 52)">
+    <rect width="170" height="30" rx="15" fill="#bfdbfe" fill-opacity="0.12" stroke="#bfdbfe" stroke-opacity="0.35"/>
+    <circle cx="17" cy="15" r="5" fill="#60a5fa"/>
+    <text x="30" y="20" fill="#dbeafe" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">KEY VALUE CLIENT</text>
+    <text x="0" y="113" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="66" font-weight="750" letter-spacing="-2">Quick.Replit</text>
+    <text x="2" y="164" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24">A quick and easy wrapper for the Replit Database.</text>
+  </g>
+  <g transform="translate(790 58)">
+    <rect width="346" height="204" rx="22" fill="#08111f" fill-opacity="0.82" stroke="#94a3b8" stroke-opacity="0.3"/>
+    <text x="24" y="34" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">REPLIT DATABASE</text>
+    <g transform="translate(24 54)"><rect width="298" height="32" rx="9" fill="#0f172a"/><text x="14" y="21" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">set("foo", "bar")</text></g>
+    <g transform="translate(24 94)"><rect width="298" height="32" rx="9" fill="#0f172a"/><text x="14" y="21" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">get("foo")  →  "bar"</text></g>
+    <path d="M24 151 H62 L74 136 L88 168 L102 151 H142 L154 139 L168 163 L182 151 H316" fill="none" stroke="url(#p)" stroke-width="3" stroke-linejoin="round"/>
+    <text x="24" y="190" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">REPLIT_DB_URL · node-fetch</text>
+  </g>
+</svg>
