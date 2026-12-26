@@ -65,118 +65,62 @@
     <hr>
     <section>
         <article><h1 align="center">Quick.Replit</h1>
-<p>
-  <a href="https://discord.gg/pndumb6J3t" target="_blank">
-    <img alt="Discord" src="https://img.shields.io/badge/Chat-Click%20here-7289d9?style=for-the-badge&logo=discord">
-  </a>
-  <a href="https://www.npmjs.com/package/quick.replit" target="_blank">
-    <img alt="Version" src="https://img.shields.io/npm/v/quick.replit.svg?style=for-the-badge">
-  </a>
-  <a href="https://quickreplit.js.org" target="_blank">
-    <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg?style=for-the-badge" />
-  </a>
-  <a href="https://github.com/Lebyy/quick.replit/graphs/commit-activity" target="_blank">
-    <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-yes-green.svg?style=for-the-badge" />
-  </a>
-  <a href="https://github.com/Lebyy/quick.replit/blob/master/LICENSE" target="_blank">
-    <img alt="License: AGPL--3.0" src="https://img.shields.io/github/license/Lebyy/quick.replit?style=for-the-badge" />
-  </a>
+<p align="center">
+  <img src="assets/banner.svg" alt="Quick.Replit banner: a quick and easy wrapper for the Replit Database" width="100%">
 </p>
-<h2>What is Quick.Replit?</h2>
-<blockquote>
-<p>A quick and easy wraper to interact with the replit database!</p>
-</blockquote>
-<h1></h1>
-<h2>Features</h2>
+<p align="center">
+  <a href="https://www.npmjs.com/package/quick.replit"><img alt="npm version" src="https://img.shields.io/npm/v/quick.replit.svg?style=for-the-badge"></a>
+  <a href="https://www.npmjs.com/package/quick.replit"><img alt="npm downloads" src="https://img.shields.io/npm/dt/quick.replit?style=for-the-badge"></a>
+  <a href="https://github.com/Lebyy/quick.replit/blob/master/LICENSE"><img alt="License: AGPL 3.0" src="https://img.shields.io/github/license/Lebyy/quick.replit?style=for-the-badge"></a>
+  <a href="https://quickreplit.js.org"><img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen?style=for-the-badge"></a>
+  <a href="https://discord.gg/pndumb6J3t"><img alt="Support Discord" src="https://img.shields.io/badge/Chat-Discord-7289d9?style=for-the-badge&logo=discord"></a>
+</p>
+<p>A quick and easy wrapper for the Replit Database. It uses <code>REPLIT_DB_URL</code> and <code>node-fetch</code> to read and write JSON values by key.</p>
+<h2>🧭 How it works</h2>
+<p align="center">
+  <img src="assets/flow.svg" alt="Flow: your app calls the Database class, which sends HTTP requests through node-fetch to the Replit Database URL." width="100%">
+</p>
+<h2>✨ Features</h2>
 <ul>
-<li><strong>🧑 Beginner friendly</strong></li>
-<li><strong>🎉 Easy to use</strong></li>
-<li><strong>📦 Very similar to <a href="https://npmjs.com/package/quick.db">quick.db</a></strong></li>
-<li><strong>🚀 Import &amp; export support</strong></li>
-<li><strong>🔑 Key value based</strong></li>
-<li><strong>✨ Simple</strong></li>
-<li><strong>⚙️ Asynchronous</strong></li>
-<li><strong>💥 Events: ready, error, debug</strong></li>
-<li><strong>and much more!</strong></li>
+<li>🧑 Beginner friendly</li>
+<li>🔑 Key-value based</li>
+<li>⚙️ Asynchronous methods</li>
+<li>📦 Similar API to <code>quick.db</code></li>
+<li>🚀 Import and export helpers</li>
+<li>💥 Events: <code>ready</code>, <code>error</code>, <code>debug</code></li>
+<li>🔤 TypeScript typings in <code>typings/index.d.ts</code></li>
 </ul>
-<h1></h1>
-<h3>📚 <a href="https://quickreplit.js.org">Documentation</a></h3>
-<h3>❔ <a href="https://discord.gg/pndumb6J3t">Support</a></h3>
-<h3>📂 <a href="https://npmjs.com/quick.replit">NPM</a></h3>
-<h1></h1>
-<h2>Install</h2>
+<h2>📦 Install</h2>
 <pre class="prettyprint linenums source lang-sh"><code>npm install quick.replit
 </code></pre>
-<h2>Usage</h2>
+<h2>🚀 Usage</h2>
 <pre class="prettyprint linenums source lang-js"><code>const { Database } = require(&quot;quick.replit&quot;);
-const db = new Database(process.env.REPLIT_DB_URL)
+const db = new Database(process.env.REPLIT_DB_URL);
 
-//Set
-db.set(&quot;foo&quot;, &quot;bar&quot;).then(() => console.log(&quot;ID 'foo' is saved with the value 'bar'!&quot;));
-
-//Get
-db.get(&quot;foo&quot;).then(data => {
-  console.log(data) // Logs 'bar'
-});
-
-//Delete
-db.delete(&quot;foo&quot;).then(() => console.log(&quot;ID 'foo' is deleted from the database!&quot;));
-
-//All
-db.all().then(data => {
-  console.log(data) // Logs all of the data with their key's in array form
-});
-
-//Add
-db.add(&quot;foo&quot;, 1).then(() => console.log(&quot;Added +1 to ID 'foo'!&quot;));
-});
-
-//Subtract
-db.subtract(&quot;foo&quot;, 1).then(() => console.log(&quot;Subtracted 1 from ID 'foo'!&quot;));
-});
-
-//Push
-await db.set(&quot;foo&quot;, [&quot;bar&quot;]) // -> [&quot;bar&quot;]
-await db.push(&quot;foo&quot;, &quot;foo&quot;) // -> [&quot;bar&quot;, &quot;foo&quot;]
-
-//Pull
-await db.pull(&quot;foo&quot;, &quot;bar&quot;) // -> [&quot;foo&quot;]
-
-//startsWith
-db.startsWith(&quot;money&quot;, { sort: &quot;.data&quot; }).then(data => {
-  console.log(data) // Logs all of the data present which starts with the ID 'money' in array form!
-});
-
-//Math
-db.math(&quot;coins&quot;, &quot;-&quot;, 30).then(() => console.log(&quot;Subtracted 30 coins!&quot;)); // operand: /, +, *, -, &quot;add&quot;, &quot;plus&quot;, &quot;subtract&quot;, &quot;minus&quot;, &quot;mul&quot;, &quot;multiply&quot;, &quot;div&quot;, &quot;divide&quot;
-
-//Ping
-await db.ping() // Returns a object which contains the write, read, delete and average latencies!
-
-//Has
-db.has(&quot;foo&quot;).then(data => console.log(data)) // -> true || false
-
-// Even more methods and events are listed in our documentation! Make sure to check them out at https://quickreplit.js.org
+await db.set(&quot;foo&quot;, &quot;bar&quot;);
+console.log(await db.get(&quot;foo&quot;)); // &quot;bar&quot;
+await db.delete(&quot;foo&quot;);
 </code></pre>
-<h1></h1>
-<h2>Author</h2>
-<p>👤 <strong>Lebyy</strong></p>
+<p>More methods:</p>
+<pre class="prettyprint linenums source lang-js"><code>await db.push(&quot;list&quot;, &quot;item&quot;);
+await db.pull(&quot;list&quot;, &quot;item&quot;);
+await db.math(&quot;coins&quot;, &quot;+&quot;, 30);
+await db.startsWith(&quot;money&quot;);
+await db.ping();
+</code></pre>
+<h2>🧰 Methods</h2>
+<p><code>set</code>, <code>setMany</code>, <code>write</code>, <code>delete</code>, <code>fetch</code>, <code>get</code>, <code>exists</code>, <code>has</code>, <code>typeof</code>, <code>all</code>, <code>raw</code>, <code>listall</code>, <code>math</code>, <code>add</code>, <code>subtract</code>, <code>startsWith</code>, <code>push</code>, <code>pull</code>, <code>type</code>, <code>clear</code>, <code>deleteAll</code>, <code>ping</code>.</p>
+<h2>🔗 Links</h2>
 <ul>
-<li>Github: <a href="https://github.com/Lebyy">@Lebyy</a></li>
+<li><a href="https://quickreplit.js.org">Documentation</a></li>
+<li><a href="https://www.npmjs.com/package/quick.replit">npm package</a></li>
+<li><a href="https://github.com/Lebyy/quick.replit/issues">Issues</a></li>
+<li><a href="https://discord.gg/pndumb6J3t">Support Discord</a></li>
 </ul>
-<h2>🤝 Contributing</h2>
-<p>Contributions, issues and feature requests are welcome!<br />Feel free to check <a href="https://github.com/Lebyy/quick.replit/issues">issues page</a>. You can also take a look at the <a href="https://github.com/Lebyy/quick.replit/blob/master/CONTRIBUTING.md">contributing guide</a>.</p>
-<h2>Show your support</h2>
-<p>Give a ⭐️ if this project helped you!</p>
-<a href="https://www.patreon.com/Lebyy">
-  <img src="https://c5.patreon.com/external/logo/become_a_patron_button@2x.png" width="160">
-</a>
-<a href="https://www.buymeacoffee.com/lebyydev" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a>
-<a href='https://ko-fi.com/N4N04B26C' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://cdn.ko-fi.com/cdn/kofi3.png?v=2' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
+<h2>👤 Author</h2>
+<p>Built by <strong>Lebyy</strong>.</p>
 <h2>📝 License</h2>
-<p>Copyright © 2021 <a href="https://github.com/Lebyy">Lebyy</a>.<br />
-This project is <a href="https://github.com/Lebyy/quick.replit/blob/master/LICENSE">AGPL--3.0</a> licensed.</p>
-<hr></article>
+<p><a href="https://github.com/Lebyy/quick.replit/blob/master/LICENSE">AGPL 3.0</a></p></article>
     </section>
 
 
@@ -190,7 +134,7 @@ This project is <a href="https://github.com/Lebyy/quick.replit/blob/master/LICEN
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.4</a> using <a href="https://github.com/devsnowflake/jsdoc-skyceil">Skyceil Theme</a>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> using <a href="https://github.com/devsnowflake/jsdoc-skyceil">Skyceil Theme</a>
 </footer>
 
 <script>prettyPrint();</script>
